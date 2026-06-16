@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto&family=Roboto+Mono&display=swap');
+
+/* ==========================================
+   CORES PADRÃO: TEMA ESCURO (CYBER AMARELO)
+   ========================================== */
+:root {
+    --branco: #FFFFFF;
+    --cor-de-fundo: #12120F;       /* Grafite ultra escuro com toque quente */
+    --fundo-senha: #1C1C16;        /* Cinza escuro amarelado */
+    --fundo-texto: #25251E;        /* Fundo dos parâmetros */
+    --borda: #FBBF24;              /* Amarelo Âmbar Neon */
+    --borda-sucesso: #10B981;      /* Verde Limão para Sucesso */
+    --texto-label: #FDE68A;        /* Amarelo claro para labels */
+    --fundo-resultado: #132823;    /* Verde escuro sutil */
+    --texto-principal: #FFFFFF;
+    --texto-secundario: #E5E7EB;
+    --roboto: 'Roboto', sans-serif;
+    --roboto-mono: 'Roboto Mono', monospace;
+}
+
+/* ==========================================
+   CORES ALTERNATIVAS: TEMA CLARO (MINIMALISTA)
+   ========================================== */
+body.tema-claro {
+    --cor-de-fundo: #FEFBF3;       /* Marfim / Branco quente */
+    --fundo-senha: #FFFFFF;        /* Branco puro */
+    --fundo-texto: #F3EFCF;        /* Amarelo pastel para os cards */
+    --borda: #D97706;              /* Amarelo escuro / Bronze sóbrio */
+    --borda-sucesso: #059669;      /* Verde escuro para contraste */
+    --texto-label: #92400E;        /* Marrom amarelado para labels */
+    --fundo-resultado: #D1FAE5;    /* Verde bem clarinho */
+    --texto-principal: #1F1F1F;    /* Quase preto */
+    --texto-secundario: #4B5563;   /* Cinza escuro */
+}
+
+*{
+    font-weight: 400;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body{
+    color: var(--texto-principal);
+    background-color: var(--cor-de-fundo);
+    font-family: var(--roboto);
+}
+
+/* Botão do Alternador de Tema */
+.alternador-tema {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+#botao-tema {
+    background-color: var(--fundo-senha);
+    color: var(--texto-principal);
+    border: 2px solid var(--borda);
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: var(--roboto-mono);
+    font-size: 14px;
+}
+
+#botao-tema:hover {
+    filter: brightness(1.2);
+}
+
+.titulo-principal{
+    font-family: var(--roboto-mono);
+    font-size: 32px;
+    color: var(--borda);
+}
+
+.titulo-secundario{
+    font-size: 24px;
+    color: var(--texto-secundario);
+}
+
+.conteudo-titulo{
+    text-align: center;
+    margin-top: 40px;
+}
+
+.conteudo-senha{
+    margin-top: 40px; 
+    background: var(--fundo-senha);
+    padding: 24px;
+    border-bottom: 6px solid var(--borda);
+    border-radius: 8px 8px 0 0;
+}
+
+.resultado-upgrade {
+    margin-top: 20px;
+    background: var(--fundo-resultado);
+    border-bottom: 6px solid var(--borda-sucesso);
+}
+
+#campo-senha{
+    background-color: transparent;
+    border: none;
+    color: var(--texto-principal);
+    font-family: var(--roboto-mono);
+    font-size: 32px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#campo-senha-melhorada {
+    background-color: transparent;
+    border: none;
+    color: var(--borda-sucesso);
+    font-family: var(--roboto-mono);
+    font-size: 32px;
+    width: 100%;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+#campo-senha:focus, #campo-senha-melhorada:focus{
+    outline: none;
+}
+
+.conteudo{
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.parametro{
+    background-color: var(--fundo-texto);
+    border: 2px solid var(--borda);
+    margin-top: 32px;
+    padding: 24px;
+    border-radius: 8px;
+}
+
+.parametro-titulo{
+    font-family: var(--roboto-mono);
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.parametro-senha__titulo{
+    font-size:20px;
+}
+
+.parametro-coluna__senha{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.parametro-senha{
+    width: 100%;
+    margin: 0 auto;
+}
+
+label{
+    font-size: 16px;
+    color: var(--texto-label);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.barra{
+    background-color: #D1D5DB;
+    height: 15px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+body.tema-claro .barra {
+    background-color: #9CA3AF;
+}
+
+.forca{
+    height: 15px;
+    position: relative;
+    bottom: 15px;
+    border-radius: 10px;
+    transition: width 0.3s ease-in-out;
+}
+
+.fraca{
+    width: 33%;
+    background-color: #EF4444;
+}
+
+.media{
+    width: 66%;
+    background-color: #F59E0B;
+}
+
+.forte{
+    width: 100%;
+    background-color: var(--borda-sucesso);
+}
+
+.parametro-senha-textos{
+    display: flex;
+    justify-content: space-between;
+    margin-top: -5px;
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+.entropia {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--texto-secundario);
+}
+
+.icone-cadeado {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    filter: drop-shadow(0px 0px 8px var(--borda));
+    animation: pulsar 3s infinite ease-in-out;
+}
+
+@keyframes pulsar {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0px 0px 8px var(--borda));
+    }
+    50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0px 0px 15px var(--borda));
+    }
+}
